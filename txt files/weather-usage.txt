@@ -1,0 +1,157 @@
+﻿C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteComparisonStrip.tsx:54: : RISK_META[route.averageRisk].color;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteComparisonStrip.tsx:146: <RiskLabel risk={route.averageRisk} compact />
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:541: activeCheckpoint?.tempF === null ||
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:542: activeCheckpoint?.tempF === undefined
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:544: : `${activeCheckpoint.tempF}°F`;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:547: activeCheckpoint?.visibilityMi === null ||
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:548: activeCheckpoint?.visibilityMi === undefined
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\RouteIntelligenceMap.tsx:550: : `${activeCheckpoint.visibilityMi} mi`;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\WeatherTimeline.tsx:48: route.hourlyWeatherAtSelectedHour ?? null;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\WeatherTimeline.tsx:103: temp: sample.tempF,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\WeatherTimeline.tsx:155: g{convertSpeed(currentSample!.gustMph)}
+C:\Users\DHARINEESH\Desktop\weatherroute\src\components\WeatherTimeline.tsx:203: ? `${currentSample!.tempF}°F`
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:58: baseWeather: { hourOffset: 0, windMph: 14, gustMph: 19, rainInHr: 0.04, snowInHr: 0, tempF: 36, visibilityMi: 9.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:60: { hourOffset: 0, windMph: 14, gustMph: 19, rainInHr: 0.04, snowInHr: 0, tempF: 36, visibilityMi: 9.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:71: baseWeather: { hourOffset: 0, windMph: 12, gustMph: 17, rainInHr: 0.08, snowInHr: 0, tempF: 39, visibilityMi: 8.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:73: { hourOffset: 0, windMph: 12, gustMph: 17, rainInHr: 0.08, snowInHr: 0, tempF: 39, visibilityMi: 8.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:84: baseWeather: { hourOffset: 0, windMph: 18, gustMph: 25, rainInHr: 0.06, snowInHr: 0, tempF: 35, visibilityMi: 8.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:86: { hourOffset: 0, windMph: 18, gustMph: 25, rainInHr: 0.06, snowInHr: 0, tempF: 35, visibilityMi: 8.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:97: baseWeather: { hourOffset: 0, windMph: 22, gustMph: 29, rainInHr: 0.02, snowInHr: 0.02, tempF: 31, visibilityMi: 7.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:99: { hourOffset: 0, windMph: 22, gustMph: 29, rainInHr: 0.02, snowInHr: 0.02, tempF: 31, visibilityMi: 7.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:110: baseWeather: { hourOffset: 0, windMph: 25, gustMph: 33, rainInHr: 0, snowInHr: 0.05, tempF: 28, visibilityMi: 7.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:112: { hourOffset: 0, windMph: 25, gustMph: 33, rainInHr: 0, snowInHr: 0.05, tempF: 28, visibilityMi: 7.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:123: baseWeather: { hourOffset: 0, windMph: 19, gustMph: 25, rainInHr: 0, snowInHr: 0.03, tempF: 27, visibilityMi: 8.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:125: { hourOffset: 0, windMph: 19, gustMph: 25, rainInHr: 0, snowInHr: 0.03, tempF: 27, visibilityMi: 8.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:131: { hourOffset: 0, windMph: 18, gustMph: 24, rainInHr: 0.05, snowInHr: 0.02, tempF: 33, visibilityMi: 8.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:161: baseWeather: { hourOffset: 0, windMph: 19, gustMph: 26, rainInHr: 0.05, snowInHr: 0.04, tempF: 30, visibilityMi: 7.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:163: { hourOffset: 0, windMph: 19, gustMph: 26, rainInHr: 0.05, snowInHr: 0.04, tempF: 30, visibilityMi: 7.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:174: baseWeather: { hourOffset: 0, windMph: 26, gustMph: 35, rainInHr: 0.02, snowInHr: 0.12, tempF: 26, visibilityMi: 5.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:176: { hourOffset: 0, windMph: 26, gustMph: 35, rainInHr: 0.02, snowInHr: 0.12, tempF: 26, visibilityMi: 5.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:187: baseWeather: { hourOffset: 0, windMph: 31, gustMph: 42, rainInHr: 0, snowInHr: 0.24, tempF: 23, visibilityMi: 3.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:189: { hourOffset: 0, windMph: 31, gustMph: 42, rainInHr: 0, snowInHr: 0.24, tempF: 23, visibilityMi: 3.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:200: baseWeather: { hourOffset: 0, windMph: 39, gustMph: 52, rainInHr: 0, snowInHr: 0.42, tempF: 19, visibilityMi: 1.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:202: { hourOffset: 0, windMph: 39, gustMph: 52, rainInHr: 0, snowInHr: 0.42, tempF: 19, visibilityMi: 1.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:213: baseWeather: { hourOffset: 0, windMph: 34, gustMph: 45, rainInHr: 0, snowInHr: 0.28, tempF: 21, visibilityMi: 2.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:215: { hourOffset: 0, windMph: 34, gustMph: 45, rainInHr: 0, snowInHr: 0.28, tempF: 21, visibilityMi: 2.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:226: baseWeather: { hourOffset: 0, windMph: 25, gustMph: 33, rainInHr: 0, snowInHr: 0.1, tempF: 24, visibilityMi: 6.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:228: { hourOffset: 0, windMph: 25, gustMph: 33, rainInHr: 0, snowInHr: 0.1, tempF: 24, visibilityMi: 6.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:234: { hourOffset: 0, windMph: 30, gustMph: 41, rainInHr: 0.02, snowInHr: 0.22, tempF: 24, visibilityMi: 4.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:263: baseWeather: { hourOffset: 0, windMph: 21, gustMph: 28, rainInHr: 0.03, snowInHr: 0.08, tempF: 28, visibilityMi: 6.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:265: { hourOffset: 0, windMph: 21, gustMph: 28, rainInHr: 0.03, snowInHr: 0.08, tempF: 28, visibilityMi: 6.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:276: baseWeather: { hourOffset: 0, windMph: 32, gustMph: 43, rainInHr: 0, snowInHr: 0.22, tempF: 22, visibilityMi: 3.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:278: { hourOffset: 0, windMph: 32, gustMph: 43, rainInHr: 0, snowInHr: 0.22, tempF: 22, visibilityMi: 3.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:289: baseWeather: { hourOffset: 0, windMph: 43, gustMph: 58, rainInHr: 0, snowInHr: 0.48, tempF: 16, visibilityMi: 1.1 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:291: { hourOffset: 0, windMph: 43, gustMph: 58, rainInHr: 0, snowInHr: 0.48, tempF: 16, visibilityMi: 1.1 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:302: baseWeather: { hourOffset: 0, windMph: 49, gustMph: 66, rainInHr: 0, snowInHr: 0.62, tempF: 13, visibilityMi: 0.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:304: { hourOffset: 0, windMph: 49, gustMph: 66, rainInHr: 0, snowInHr: 0.62, tempF: 13, visibilityMi: 0.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:315: baseWeather: { hourOffset: 0, windMph: 30, gustMph: 40, rainInHr: 0, snowInHr: 0.25, tempF: 20, visibilityMi: 3.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:317: { hourOffset: 0, windMph: 30, gustMph: 40, rainInHr: 0, snowInHr: 0.25, tempF: 20, visibilityMi: 3.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:323: { hourOffset: 0, windMph: 36, gustMph: 49, rainInHr: 0.01, snowInHr: 0.36, tempF: 19, visibilityMi: 2.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:353: baseWeather: { hourOffset: 0, windMph: 15, gustMph: 22, rainInHr: 0.14, snowInHr: 0.04, tempF: 36, visibilityMi: 6.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:355: { hourOffset: 0, windMph: 15, gustMph: 22, rainInHr: 0.14, snowInHr: 0.04, tempF: 36, visibilityMi: 6.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:366: baseWeather: { hourOffset: 0, windMph: 22, gustMph: 30, rainInHr: 0.06, snowInHr: 0.14, tempF: 30, visibilityMi: 5.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:368: { hourOffset: 0, windMph: 22, gustMph: 30, rainInHr: 0.06, snowInHr: 0.14, tempF: 30, visibilityMi: 5.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:379: baseWeather: { hourOffset: 0, windMph: 14, gustMph: 20, rainInHr: 0.04, snowInHr: 0, tempF: 35, visibilityMi: 8.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:381: { hourOffset: 0, windMph: 14, gustMph: 20, rainInHr: 0.04, snowInHr: 0, tempF: 35, visibilityMi: 8.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:392: baseWeather: { hourOffset: 0, windMph: 19, gustMph: 26, rainInHr: 0.02, snowInHr: 0.05, tempF: 32, visibilityMi: 7.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:394: { hourOffset: 0, windMph: 19, gustMph: 26, rainInHr: 0.02, snowInHr: 0.05, tempF: 32, visibilityMi: 7.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:400: { hourOffset: 0, windMph: 17, gustMph: 24, rainInHr: 0.07, snowInHr: 0.06, tempF: 33, visibilityMi: 7.4 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:428: baseWeather: { hourOffset: 0, windMph: 28, gustMph: 39, rainInHr: 0.04, snowInHr: 0.45, tempF: 25, visibilityMi: 1.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:430: { hourOffset: 0, windMph: 28, gustMph: 39, rainInHr: 0.04, snowInHr: 0.45, tempF: 25, visibilityMi: 1.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:441: baseWeather: { hourOffset: 0, windMph: 31, gustMph: 43, rainInHr: 0, snowInHr: 0.34, tempF: 18, visibilityMi: 2.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:443: { hourOffset: 0, windMph: 31, gustMph: 43, rainInHr: 0, snowInHr: 0.34, tempF: 18, visibilityMi: 2.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:454: baseWeather: { hourOffset: 0, windMph: 42, gustMph: 55, rainInHr: 0, snowInHr: 0.52, tempF: 14, visibilityMi: 0.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:456: { hourOffset: 0, windMph: 42, gustMph: 55, rainInHr: 0, snowInHr: 0.52, tempF: 14, visibilityMi: 0.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:467: baseWeather: { hourOffset: 0, windMph: 26, gustMph: 34, rainInHr: 0, snowInHr: 0.16, tempF: 23, visibilityMi: 4.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:469: { hourOffset: 0, windMph: 26, gustMph: 34, rainInHr: 0, snowInHr: 0.16, tempF: 23, visibilityMi: 4.9 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:475: { hourOffset: 0, windMph: 32, gustMph: 43, rainInHr: 0.01, snowInHr: 0.36, tempF: 20, visibilityMi: 2.7 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:502: baseWeather: { hourOffset: 0, windMph: 16, gustMph: 23, rainInHr: 0.22, snowInHr: 0, tempF: 44, visibilityMi: 5.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:504: { hourOffset: 0, windMph: 16, gustMph: 23, rainInHr: 0.22, snowInHr: 0, tempF: 44, visibilityMi: 5.8 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:515: baseWeather: { hourOffset: 0, windMph: 18, gustMph: 24, rainInHr: 0.04, snowInHr: 0.06, tempF: 32, visibilityMi: 7.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:517: { hourOffset: 0, windMph: 18, gustMph: 24, rainInHr: 0.04, snowInHr: 0.06, tempF: 32, visibilityMi: 7.2 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:528: baseWeather: { hourOffset: 0, windMph: 24, gustMph: 32, rainInHr: 0.01, snowInHr: 0.02, tempF: 33, visibilityMi: 8.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:530: { hourOffset: 0, windMph: 24, gustMph: 32, rainInHr: 0.01, snowInHr: 0.02, tempF: 33, visibilityMi: 8.6 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\routeMockData.ts:536: { hourOffset: 0, windMph: 20, gustMph: 27, rainInHr: 0.08, snowInHr: 0.03, tempF: 36, visibilityMi: 7.5 },
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:18: const gustMph = Math.round(windMph * (1.28 + stormFactor * 0.14));
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:21: const tempF = Math.round(base.tempF + diurnal * tempSwing - stormFactor * 5);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:22: const visibilityMi = Number(
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:23: Math.max(0.4, Math.min(10, base.visibilityMi - stormFactor * (snowAmp > 0.2 ? 6.5 : 3.2))).toFixed(1)
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:29: gustMph,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:32: tempF,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:33: visibilityMi,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:53: const gustMph = Math.round(windMph * 1.32);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:56: const tempF = Math.round(baseTemp + wave * 4 - storm * 5);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:57: const visibilityMi = Number(
+C:\Users\DHARINEESH\Desktop\weatherroute\src\mocks\weatherMockData.ts:60: list.push({ hourOffset: h, windMph, gustMph, rainInHr, snowInHr, tempF, visibilityMi });
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:166: gustMph: weather.wind_gust_mph,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:169: tempF: weather.temperature_f,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:170: visibilityMi: weather.visibility_miles,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:219: gustMph: available ? weather.gustMph : null,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:222: tempF: available ? weather.tempF : null,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:223: visibilityMi: available ? weather.visibilityMi : null,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:276: function getWorstRisk(
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:329: gustMph: average(sample => sample.gustMph),
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:332: tempF: average(sample => sample.tempF),
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:333: visibilityMi: average(sample => sample.visibilityMi),
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:361: const averageRisk = riskFromScore(route.average_risk_score);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:363: const worstRisk = getWorstRisk(evaluatedCheckpoints);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:370: averageRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:371: worstRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:372: riskScore: route.average_risk_score ?? 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:386: gustMph: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:389: tempF: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:390: visibilityMi: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:422: averageRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:423: riskScore: route.average_risk_score ?? 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\services\routeService.ts:434: hourlyWeatherAtSelectedHour:
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:60: gustMph: number | null;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:63: tempF: number | null;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:64: visibilityMi: number | null;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:92: averageRisk: RiskLevel;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:93: riskScore: number;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\route.ts:98: hourlyWeatherAtSelectedHour: WeatherCondition;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:20: gustMph: number;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:23: tempF: number;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:24: visibilityMi: number;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:41: averageRisk: RiskLevel;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:42: worstRisk: RiskLevel;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\types\weather.ts:43: riskScore: number;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:116: gustMph: 50,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:119: tempF: 31,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:120: visibilityMi: 8.5,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:135: gustMph: 12,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:138: tempF: 48,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:139: visibilityMi: 10,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:167: southernH0.hourlyWeatherAtSelectedHour.windMph,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.test.ts:168: southernH15.hourlyWeatherAtSelectedHour.windMph
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:161: sample.visibilityMi <= 0.65
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:170: sample.visibilityMi <= 1.5
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:179: sample.visibilityMi <= 3.2
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:188: sample.visibilityMi <= 6.0
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:420: return `Hold dispatch: ${sample.gustMph} mph gusts / ${sample.snowInHr} in/hr snow`;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:423: return `Blow-over & traction risk (${sample.windMph} mph wind, ${sample.visibilityMi} mi vis)`;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:429: return `Wet or light winter surface (${sample.tempF}°F)`;
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:437: worstRisk: RiskLevel,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:440: if (worstRisk === 'No Travel') return 'Route Closed / Hold';
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:442: if (worstRisk === 'Severe' || severeMiles > 140) {
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:446: if (worstRisk === 'High') return 'High-Profile Advisory';
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:447: if (worstRisk === 'Moderate') return 'Proceed with Caution';
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:497: gustMph: sample.gustMph,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:500: tempF: sample.tempF,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:501: visibilityMi: sample.visibilityMi,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:563: const averageRisk: RiskLevel =
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:574: const worstRisk: RiskLevel =
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:588: const safetyStatus = deriveSafetyStatus(worstRisk, roundedSevere);
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:591: averageRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:592: worstRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:593: riskScore: Number(avgScore.toFixed(2)),
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:603: averageRisk,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:604: riskScore: riskAssessment.riskScore,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:609: hourlyWeatherAtSelectedHour: corridorSample,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:642: (route.averageRisk === 'Severe' || route.averageRisk === 'No Travel')
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:649: route.riskScore * safetyWeight +
+C:\Users\DHARINEESH\Desktop\weatherroute\src\utils\routingEngine.ts:677: ? `Lowest composite weather risk (${bestRoute.averageRisk}, ${bestRoute.severeRiskMiles} severe mi) with ${bestRoute.travelTimeHours.toFixed(1)}h transit.`
+C:\Users\DHARINEESH\Desktop\weatherroute\src\App.tsx:85: gustMph: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\App.tsx:88: tempF: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\App.tsx:89: visibilityMi: 0,
+C:\Users\DHARINEESH\Desktop\weatherroute\src\App.tsx:305: hourlyWeatherAtSelectedHour:

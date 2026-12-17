@@ -1,0 +1,1333 @@
+﻿===== RouteComparisonStrip.tsx =====
+import React from 'react';
+import { CheckCircle2, ShieldAlert, AlertTriangle } from 'lucide-react';
+import { RiskLabel } from './RiskLabel';
+import { RISK_META } from '../utils/routingEngine';
+import type { EvaluatedRoute } from '../types/routing';
+
+interface RouteComparisonStripProps {
+  routes: EvaluatedRoute[];
+  selectedRouteId: string;
+  onSelectRoute: (routeId: string) => void;
+  variant?: 'overlay' | 'inline';
+  isMockData?: boolean;
+}
+
+export const RouteComparisonStrip: React.FC<RouteComparisonStripProps> = ({
+  routes,
+  selectedRouteId,
+  onSelectRoute,
+  variant = 'inline',
+  isMockData = true,
+}) => {
+  if (routes.length === 0) return null;
+
+  return (
+    <div
+      role="radiogroup"
+      aria-label="Route alternatives comparison"
+      className={
+        variant === 'overlay'
+          ? 'bg-[#0B1422]/90 backdrop-blur-md border-t border-white/[0.1]'
+          : 'bg-[#121F32]/85 border-b border-white/[0.08]'
+      }
+    >
+      {isMockData && (
+        <div className="px-4 sm:px-5 py-1 border-b border-white/[0.06] flex items-center justify-between text-[10.5px] text-[#7F91A8]">
+          <span>Route Alternatives ({routes.length})</span>
+          <span className="font-mono-tabular">Mock corridor &amp; weather demonstration data</span>
+        </div>
+      )}
+      <div className="grid grid-cols-1 lg:grid-cols-3 divide-y lg:divide-y-0 lg:divide-x divide-white/[0.08]">
+        {routes.map((route) => {
+          const isSelected = route.id === selectedRouteId;
+          const isClosureOrSevere =
+            route.safetyStatus === 'Route Closed / Hold' ||
+            route.safetyStatus === 'Delay Recommended' ||
+            route.severeRiskMiles > 0;
+          const statusColor =
+            route.safetyStatus === 'Route Closed / Hold'
+              ? RISK_META['No Travel'].color
+              : route.safetyStatus === 'Delay Recommended'
+                ? RISK_META.Severe.color
+                : route.safetyStatus === 'High-Profile Advisory'
+                  ? RISK_META.High.color
+                  : RISK_META[route.averageRisk].color;
+
+          return (
+            <button
+              key={route.id}
+              type="button"
+              role="radio"
+              aria-checked={isSelected}
+              onClick={() => onSelectRoute(route.id)}
+              className={`relative min-w-0 text-left px-4 sm:px-5 py-3 transition-colors duration-150 cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[#36C5D9] ${
+                isSelected
+                  ? 'bg-[#36C5D9]/[0.11]'
+                  : route.isRecommended
+                    ? 'bg-[#36C5D9]/[0.04] hover:bg-[#36C5D9]/[0.08]'
+                    : 'hover:bg-white/[0.03] bg-transparent'
+              }`}
+            >
+              {/* Top selection/recommendation accent bar */}
+              <span
+                aria-hidden="true"
+                className={`absolute inset-x-0 top-0 h-[2.5px] transition-opacity ${
+                  isSelected
+                    ? 'bg-[#36C5D9] opacity-100'
+                    : route.isRecommended
+                      ? 'bg-[#36C5D9]/55 opacity-100'
+                      : 'opacity-0'
+                }`}
+              />
+
+              {/* Row 1: Route Name & Recommended Label */}
+              <div className="flex items-center justify-between gap-2 min-w-0">
+                <div className="min-w-0 flex items-center gap-2">
+                  <span
+                    aria-hidden="true"
+                    className={`w-2.5 h-2.5 rounded-full border shrink-0 transition-colors ${
+                      isSelected
+                        ? 'bg-[#36C5D9] border-[#36C5D9] shadow-[0_0_8px_rgba(54,197,217,0.7)]'
+                        : 'border-[#5F728A] bg-transparent'
+                    }`}
+                  />
+                  <span
+                    className={`font-display text-[13px] xl:text-[13.5px] font-semibold truncate ${
+                      isSelected || route.isRecommended ? 'text-[#F3F6FA]' : 'text-[#CBD6E4]'
+                    }`}
+                  >
+                    {route.name}
+                  </span>
+                </div>
+
+                {route.isRecommended ? (
+                  <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded bg-[#36C5D9]/18 text-[11px] font-semibold text-[#36C5D9] whitespace-nowrap shrink-0">
+                    <CheckCircle2 className="w-3 h-3" />
+                    <span>Recommended</span>
+                  </span>
+                ) : (
+                  <span className="font-mono-tabular text-[11px] text-[#7F91A8] whitespace-nowrap shrink-0">
+                    {route.corridorCode}
+                  </span>
+                )}
+              </div>
+
+              {/* Row 2: Highlighted Decision Metrics */}
+              <div className="mt-2.5 grid grid-cols-4 gap-2 items-end">
+                <div className="min-w-0">
+                  <span className="block text-[10.5px] text-[#7F91A8] truncate">Travel Time</span>
+                  <span className="font-mono-tabular text-[13px] font-semibold text-[#F3F6FA] whitespace-nowrap">
+                    {route.travelTimeHours.toFixed(1)} hrs
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-[10.5px] text-[#7F91A8] truncate">Severe Risk</span>
+                  <span
+                    className={`font-mono-tabular text-[13px] font-semibold whitespace-nowrap ${
+                      route.severeRiskMiles > 0 ? 'text-[#E05260]' : 'text-[#7F91A8]'
+                    }`}
+                  >
+                    {route.severeRiskMiles} mi
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-[10.5px] text-[#7F91A8] truncate">High Risk</span>
+                  <span
+                    className={`font-mono-tabular text-[13px] font-semibold whitespace-nowrap ${
+                      route.highRiskMiles > 0 ? 'text-[#F28C45]' : 'text-[#7F91A8]'
+                    }`}
+                  >
+                    {route.highRiskMiles} mi
+                  </span>
+                </div>
+                <div className="min-w-0">
+                  <span className="block text-[10.5px] text-[#7F91A8] truncate">Avg Risk</span>
+                  <div className="mt-0.5">
+                    <RiskLabel risk={route.averageRisk} compact />
+                  </div>
+                </div>
+              </div>
+
+              {/* Row 3: Prominent Safety Status & Subtle Secondary Distance */}
+              <div className="mt-2 pt-2 border-t border-white/[0.06] flex items-center justify-between gap-2 min-w-0">
+                <span
+                  className="inline-flex items-center gap-1.5 text-xs font-semibold whitespace-nowrap truncate"
+                  style={{ color: statusColor }}
+                >
+                  {isClosureOrSevere ? (
+                    <AlertTriangle className="w-3.5 h-3.5 shrink-0" />
+                  ) : route.safetyStatus === 'High-Profile Advisory' ? (
+                    <ShieldAlert className="w-3.5 h-3.5 shrink-0" />
+                  ) : (
+                    <CheckCircle2 className="w-3.5 h-3.5 shrink-0" />
+                  )}
+                  <span className="truncate">{route.safetyStatus}</span>
+                </span>
+
+                <span className="font-mono-tabular text-[11px] text-[#7F91A8] whitespace-nowrap shrink-0">
+                  {route.distanceMiles.toLocaleString()} mi
+                </span>
+              </div>
+            </button>
+          );
+        })}
+      </div>
+    </div>
+  );
+};
+===== WeatherTimeline.tsx =====
+
+import React, { useEffect, useMemo, useState } from 'react';
+import {
+  Area,
+  CartesianGrid,
+  ComposedChart,
+  Line,
+  ReferenceLine,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from 'recharts';
+import {
+  CloudRain,
+  Pause,
+  Play,
+  Snowflake,
+  Thermometer,
+  Wind,
+} from 'lucide-react';
+import { formatEta } from '../utils/routingEngine';
+import type { EvaluatedRoute } from '../types/routing';
+import type { WeatherCondition } from '../types/weather';
+
+interface WeatherTimelineProps {
+  route: EvaluatedRoute;
+  departureDate: string;
+  departureTime: string;
+  forecastHour: number;
+  onChangeForecastHour: (hour: number) => void;
+  speedUnit: 'mph' | 'kmh';
+}
+
+const HOUR_TICKS = [0, 12, 24, 36, 48];
+
+export const WeatherTimeline: React.FC<WeatherTimelineProps> = ({
+  route,
+  departureDate,
+  departureTime,
+  forecastHour,
+  onChangeForecastHour,
+  speedUnit,
+}) => {
+  const [isPlaying, setIsPlaying] = useState(false);
+
+  const currentSample: WeatherCondition | null =
+    route.hourlyWeatherAtSelectedHour ?? null;
+
+  const weatherAvailable =
+    currentSample !== null &&
+    currentSample.weatherAvailable !== false;
+
+  const forecastTimeLabel = formatEta(
+    departureDate,
+    departureTime,
+    forecastHour
+  );
+
+  const convertSpeed = (mph: number) =>
+    speedUnit === 'kmh'
+      ? Math.round(mph * 1.60934)
+      : mph;
+
+  // Stop playback if the selected forecast has no usable weather data.
+  useEffect(() => {
+    if (!weatherAvailable) {
+      setIsPlaying(false);
+    }
+  }, [weatherAvailable]);
+
+  useEffect(() => {
+    if (!isPlaying) return;
+
+    const timer = window.setInterval(() => {
+      if (forecastHour >= 48) {
+        setIsPlaying(false);
+        return;
+      }
+
+      onChangeForecastHour(forecastHour + 1);
+    }, 320);
+
+    return () => window.clearInterval(timer);
+  }, [isPlaying, forecastHour, onChangeForecastHour]);
+
+  // Remove unavailable samples before building chart data.
+  const chartData = useMemo(
+    () =>
+      route.hourlyCorridorWeather
+        .filter(
+          (sample): sample is NonNullable<typeof sample> =>
+            sample !== null &&
+            sample.weatherAvailable !== false
+        )
+        .map(sample => ({
+          hour: sample.hourOffset,
+          label: `+${sample.hourOffset}h`,
+          wind: convertSpeed(sample.windMph),
+          precipTotal: Number(
+            (sample.rainInHr + sample.snowInHr).toFixed(2)
+          ),
+          temp: sample.tempF,
+        })),
+    [route.hourlyCorridorWeather, speedUnit]
+  );
+
+  const sliderProgressPct = (forecastHour / 48) * 100;
+
+  return (
+    <section
+      id="weather-forecast-timeline"
+      aria-label="48-hour corridor weather forecast"
+      className="px-4 sm:px-6 lg:px-8 pt-6 pb-6"
+    >
+      {/* Header */}
+      <div className="flex flex-col xl:flex-row xl:items-end justify-between gap-5">
+        <div>
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1">
+            <h2 className="font-display text-base sm:text-[17px] font-semibold text-[#F3F6FA]">
+              0â€“48 Hour Forecast Timeline
+            </h2>
+
+            <span className="font-mono-tabular text-xs font-semibold text-[#36C5D9]">
+              +{forecastHour}h Â· {forecastTimeLabel}
+            </span>
+          </div>
+
+          <p className="mt-1 text-xs text-[#7F91A8]">
+            Corridor conditions along{' '}
+            <span className="text-[#CBD6E4]">
+              {route.name}
+            </span>
+          </p>
+        </div>
+
+        {/* Weather Indicators */}
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-x-7 gap-y-3 border-t xl:border-t-0 pt-3 xl:pt-0 border-white/[0.07]">
+          <div className="flex items-center gap-2.5">
+            <Wind className="w-4 h-4 text-[#36C5D9] shrink-0" />
+
+            <div>
+              <span className="block text-[10.5px] text-[#7F91A8]">
+                Wind
+              </span>
+
+              <span className="font-mono-tabular text-sm sm:text-[15px] font-semibold text-[#F3F6FA]">
+                {weatherAvailable
+                  ? `${convertSpeed(currentSample!.windMph)} ${speedUnit}`
+                  : 'â€”'}
+              </span>
+
+              {weatherAvailable && (
+                <span className="ml-1.5 font-mono-tabular text-[11px] text-[#7F91A8]">
+                  g{convertSpeed(currentSample!.gustMph)}
+                </span>
+              )}
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <CloudRain className="w-4 h-4 text-[#6B9BFF] shrink-0" />
+
+            <div>
+              <span className="block text-[10.5px] text-[#7F91A8]">
+                Rainfall
+              </span>
+
+              <span className="font-mono-tabular text-sm sm:text-[15px] font-semibold text-[#F3F6FA]">
+                {weatherAvailable
+                  ? `${currentSample!.rainInHr.toFixed(2)} in/hr`
+                  : 'â€”'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <Snowflake className="w-4 h-4 text-[#36C5D9] shrink-0" />
+
+            <div>
+              <span className="block text-[10.5px] text-[#7F91A8]">
+                Snowfall
+              </span>
+
+              <span className="font-mono-tabular text-sm sm:text-[15px] font-semibold text-[#F3F6FA]">
+                {weatherAvailable
+                  ? `${currentSample!.snowInHr.toFixed(2)} in/hr`
+                  : 'â€”'}
+              </span>
+            </div>
+          </div>
+
+          <div className="flex items-center gap-2.5">
+            <Thermometer className="w-4 h-4 text-[#E9B949] shrink-0" />
+
+            <div>
+              <span className="block text-[10.5px] text-[#7F91A8]">
+                Temperature
+              </span>
+
+              <span className="font-mono-tabular text-sm sm:text-[15px] font-semibold text-[#F3F6FA]">
+                {weatherAvailable
+                  ? `${currentSample!.tempF}Â°F`
+                  : 'â€”'}
+              </span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      {/* Forecast Slider */}
+      <div className="mt-5 flex flex-col sm:flex-row sm:items-center gap-4">
+        <div className="flex items-center gap-1.5 shrink-0">
+          <button
+            type="button"
+            onClick={() => {
+              if (forecastHour >= 48) {
+                onChangeForecastHour(0);
+              }
+
+              setIsPlaying(previous => !previous);
+            }}
+            aria-label={
+              isPlaying
+                ? 'Pause forecast playback'
+                : 'Play 48-hour forecast'
+            }
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded bg-[#36C5D9]/15 hover:bg-[#36C5D9]/25 text-xs font-semibold text-[#36C5D9] transition-colors cursor-pointer whitespace-nowrap"
+          >
+            {isPlaying ? (
+              <>
+                <Pause className="w-3.5 h-3.5" />
+                <span>Pause</span>
+              </>
+            ) : (
+              <>
+                <Play className="w-3.5 h-3.5" />
+                <span>Simulate</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsPlaying(false);
+              onChangeForecastHour(
+                Math.max(0, forecastHour - 3)
+              );
+            }}
+            aria-label="Step back 3 hours"
+            className="px-2.5 py-1.5 rounded hover:bg-white/[0.06] font-mono-tabular text-xs text-[#9AAABD] hover:text-[#F3F6FA] transition-colors cursor-pointer"
+          >
+            -3h
+          </button>
+
+          <button
+            type="button"
+            onClick={() => {
+              setIsPlaying(false);
+              onChangeForecastHour(
+                Math.min(48, forecastHour + 3)
+              );
+            }}
+            aria-label="Step forward 3 hours"
+            className="px-2.5 py-1.5 rounded hover:bg-white/[0.06] font-mono-tabular text-xs text-[#9AAABD] hover:text-[#F3F6FA] transition-colors cursor-pointer"
+          >
+            +3h
+          </button>
+        </div>
+
+        <div className="flex-1 min-w-0">
+          <label
+            htmlFor="forecast-hour-slider"
+            className="sr-only"
+          >
+            Forecast hour (0 to 48 hours)
+          </label>
+
+          <input
+            id="forecast-hour-slider"
+            type="range"
+            min={0}
+            max={48}
+            step={1}
+            value={forecastHour}
+            onChange={event => {
+              setIsPlaying(false);
+              onChangeForecastHour(
+                Number(event.target.value)
+              );
+            }}
+            className="wr-slider"
+            style={{
+              background: `linear-gradient(to right, #36C5D9 0%, #36C5D9 ${sliderProgressPct}%, #1D2D44 ${sliderProgressPct}%, #1D2D44 100%)`,
+            }}
+          />
+
+          <div className="mt-1.5 flex items-center justify-between text-[11px] font-mono-tabular text-[#7F91A8]">
+            {HOUR_TICKS.map(tick => (
+              <button
+                key={tick}
+                type="button"
+                onClick={() => {
+                  setIsPlaying(false);
+                  onChangeForecastHour(tick);
+                }}
+                className={`hover:text-[#36C5D9] transition-colors cursor-pointer ${
+                  forecastHour === tick
+                    ? 'text-[#36C5D9] font-semibold'
+                    : ''
+                }`}
+              >
+                +{tick}h
+              </button>
+            ))}
+          </div>
+        </div>
+      </div>
+
+      {/* Chart */}
+      <div className="mt-4 h-[164px] w-full">
+        {chartData.length > 0 ? (
+          <ResponsiveContainer width="100%" height="100%">
+            <ComposedChart
+              data={chartData}
+              margin={{
+                top: 8,
+                right: 10,
+                left: -18,
+                bottom: 0,
+              }}
+            >
+              <defs>
+                <linearGradient
+                  id="wrWindFill"
+                  x1="0"
+                  y1="0"
+                  x2="0"
+                  y2="1"
+                >
+                  <stop
+                    offset="5%"
+                    stopColor="#36C5D9"
+                    stopOpacity={0.28}
+                  />
+                  <stop
+                    offset="95%"
+                    stopColor="#36C5D9"
+                    stopOpacity={0}
+                  />
+                </linearGradient>
+              </defs>
+
+              <CartesianGrid
+                stroke="rgba(255,255,255,0.05)"
+                vertical={false}
+              />
+
+              <XAxis
+                dataKey="label"
+                interval={5}
+                tick={{
+                  fill: '#7F91A8',
+                  fontSize: 11,
+                  fontFamily: 'JetBrains Mono',
+                }}
+                axisLine={{
+                  stroke: 'rgba(255,255,255,0.08)',
+                }}
+                tickLine={false}
+              />
+
+              <YAxis
+                yAxisId="wind"
+                tick={{
+                  fill: '#7F91A8',
+                  fontSize: 11,
+                  fontFamily: 'JetBrains Mono',
+                }}
+                axisLine={false}
+                tickLine={false}
+                unit={speedUnit === 'mph' ? 'm' : 'k'}
+              />
+
+              <YAxis
+                yAxisId="precip"
+                orientation="right"
+                hide
+                domain={[0, 1]}
+              />
+
+              <Tooltip
+                contentStyle={{
+                  backgroundColor: '#132033',
+                  border: '1px solid rgba(255,255,255,0.12)',
+                  borderRadius: '6px',
+                  fontSize: '12px',
+                  color: '#F3F6FA',
+                }}
+                labelStyle={{
+                  color: '#36C5D9',
+                  fontFamily: 'JetBrains Mono',
+                  marginBottom: '4px',
+                }}
+                formatter={(value, name) => {
+                  if (name === 'wind') {
+                    return [
+                      `${value ?? 'â€”'} ${speedUnit}`,
+                      'Wind',
+                    ];
+                  }
+
+                  if (name === 'precipTotal') {
+                    return [
+                      `${value ?? 'â€”'} in/hr`,
+                      'Precip (Rain+Snow)',
+                    ];
+                  }
+
+                  return [
+                    String(value ?? 'â€”'),
+                    String(name ?? ''),
+                  ];
+                }}
+              />
+
+              <ReferenceLine
+                yAxisId="wind"
+                x={`+${forecastHour}h`}
+                stroke="#36C5D9"
+                strokeDasharray="3 3"
+                strokeWidth={1.5}
+              />
+
+              <Area
+                yAxisId="wind"
+                type="monotone"
+                dataKey="wind"
+                stroke="#36C5D9"
+                strokeWidth={2}
+                fill="url(#wrWindFill)"
+                isAnimationActive={false}
+              />
+
+              <Line
+                yAxisId="precip"
+                type="monotone"
+                dataKey="precipTotal"
+                stroke="#6B9BFF"
+                strokeWidth={1.75}
+                dot={false}
+                isAnimationActive={false}
+              />
+            </ComposedChart>
+          </ResponsiveContainer>
+        ) : (
+          <div className="h-full flex items-center justify-center border border-dashed border-white/[0.10] rounded text-xs text-[#7F91A8]">
+            No hourly weather data is available for this route.
+          </div>
+        )}
+      </div>
+
+      {!weatherAvailable && (
+        <p className="mt-2 text-xs text-[#E9B949]">
+          Weather data is unavailable at the selected forecast hour.
+          Risk conditions cannot be verified for this time.
+        </p>
+      )}
+    </section>
+  );
+};
+===== routingEngine.ts =====
+
+import { FREIGHT_HUBS, MOCK_CORRIDOR_PRESETS } from '../mocks/routeMockData';
+import { createSyntheticHourlySeries } from '../mocks/weatherMockData';
+import type {
+  CheckpointData,
+  EvaluatedCheckpoint,
+  EvaluatedRoute,
+  HourlyWeatherSample,
+  WeatherCondition,
+  RiskAssessment,
+  RiskLevel,
+  RouteAlternative,
+  RoutePlanResult,
+  RouteQuery,
+  RouteSegmentRisk,
+  RoutingSettings,
+  SafetyStatus,
+} from '../types/routing';
+
+export const RISK_ORDER: RiskLevel[] = ['Low', 'Moderate', 'High', 'Severe', 'No Travel'];
+
+export const RISK_META: Record<
+  RiskLevel,
+  {
+    color: string;
+    mutedBg: string;
+    border: string;
+    shortDesc: string;
+    score: number;
+  }
+> = {
+  Low: {
+    color: '#36B37E',
+    mutedBg: 'rgba(54, 179, 126, 0.14)',
+    border: 'rgba(54, 179, 126, 0.35)',
+    shortDesc: 'Clear corridor Â· Wind < 22 mph Â· Dry or trace precip',
+    score: 1,
+  },
+  Moderate: {
+    color: '#E9B949',
+    mutedBg: 'rgba(233, 185, 73, 0.14)',
+    border: 'rgba(233, 185, 73, 0.35)',
+    shortDesc: 'Gusts 22â€“31 mph Â· Light rain or flurries Â· Normal caution',
+    score: 2,
+  },
+  High: {
+    color: '#F28C45',
+    mutedBg: 'rgba(242, 140, 69, 0.15)',
+    border: 'rgba(242, 140, 69, 0.38)',
+    shortDesc: 'Crosswinds 32â€“41 mph Â· Moderate snow/rain Â· Reduced speed',
+    score: 3,
+  },
+  Severe: {
+    color: '#E05260',
+    mutedBg: 'rgba(224, 82, 96, 0.16)',
+    border: 'rgba(224, 82, 96, 0.4)',
+    shortDesc: 'Gale gusts 42â€“51 mph Â· Heavy snow/ice Â· Blow-over hazard',
+    score: 4,
+  },
+  'No Travel': {
+    color: '#B42332',
+    mutedBg: 'rgba(180, 35, 50, 0.22)',
+    border: 'rgba(180, 35, 50, 0.5)',
+    shortDesc: 'Extreme winds â‰¥ 52 mph or whiteout snow Â· Corridor hold',
+    score: 5,
+  },
+};
+
+export const DEFAULT_SETTINGS: RoutingSettings = {
+  maxCrosswindMph: 38,
+  heavySnowThresholdInHr: 0.35,
+  avoidHighRiskPasses: true,
+  prioritizeSafetyOverSpeed: true,
+  speedUnit: 'mph',
+  weightUnit: 'lbs',
+  tractorClass: 'High-Cube Van',
+};
+
+export interface ValidationResult {
+  valid: boolean;
+  error?: string;
+}
+
+export function validateRouteQuery(query: RouteQuery): ValidationResult {
+  const origin = query.origin.trim();
+  const destination = query.destination.trim();
+
+  if (!origin) {
+    return { valid: false, error: 'Enter an origin freight hub or city to plan a route.' };
+  }
+
+  if (!destination) {
+    return { valid: false, error: 'Enter a destination freight hub or city to plan a route.' };
+  }
+
+  if (origin.toLowerCase() === destination.toLowerCase()) {
+    return { valid: false, error: 'Origin and destination must be different locations.' };
+  }
+
+  const dateMatch = /^\d{4}-\d{2}-\d{2}$/.test(query.departureDate);
+  const timeMatch = /^\d{2}:\d{2}$/.test(query.departureTime);
+
+  if (!dateMatch || !timeMatch) {
+    return { valid: false, error: 'Select both a valid departure date and departure time.' };
+  }
+
+  const [y, m, d] = query.departureDate.split('-').map(Number);
+  const [hh, mm] = query.departureTime.split(':').map(Number);
+  const parsedDate = new Date(y, m - 1, d, hh, mm);
+
+  if (
+    Number.isNaN(parsedDate.getTime()) ||
+    parsedDate.getFullYear() !== y ||
+    parsedDate.getMonth() !== m - 1 ||
+    parsedDate.getDate() !== d ||
+    hh > 23 ||
+    mm > 59
+  ) {
+    return { valid: false, error: 'Enter a valid calendar departure date and time.' };
+  }
+
+  if (!Number.isFinite(query.loadWeightLbs) || query.loadWeightLbs <= 0) {
+    return {
+      valid: false,
+      error: 'Enter a positive truck load weight (5,000â€“120,000 lbs).',
+    };
+  }
+
+  if (query.loadWeightLbs < 5000 || query.loadWeightLbs > 120000) {
+    return {
+      valid: false,
+      error: 'Truck load weight must be between 5,000 lbs and 120,000 lbs.',
+    };
+  }
+
+  return { valid: true };
+}
+
+export function classifyWeatherRisk(
+  sample: WeatherCondition,
+  loadWeightLbs: number,
+  settings: RoutingSettings = DEFAULT_SETTINGS
+): RiskLevel {
+  const lightTrailerWindFactor =
+    loadWeightLbs < 22000 ? 1.18 : loadWeightLbs < 30000 ? 1.07 : 1.0;
+
+  const heavyLoadTractionFactor = loadWeightLbs > 58000 ? 1.16 : 1.0;
+  const highCubeFactor = settings.tractorClass === 'High-Cube Van' ? 1.06 : 1.0;
+
+  const effectiveWind = sample.windMph * lightTrailerWindFactor * highCubeFactor;
+  const effectiveSnow = sample.snowInHr * heavyLoadTractionFactor;
+  const effectiveRain = sample.rainInHr * heavyLoadTractionFactor;
+
+  const severeWindGate = Math.max(40, settings.maxCrosswindMph + 4);
+  const noTravelWindGate = severeWindGate + 10;
+  const snowNoTravel = Math.max(0.55, settings.heavySnowThresholdInHr + 0.25);
+
+  if (
+    effectiveWind >= noTravelWindGate ||
+    effectiveSnow >= snowNoTravel ||
+    sample.visibilityMi <= 0.65
+  ) {
+    return 'No Travel';
+  }
+
+  if (
+    effectiveWind >= severeWindGate ||
+    effectiveSnow >= settings.heavySnowThresholdInHr ||
+    effectiveRain >= 0.45 ||
+    sample.visibilityMi <= 1.5
+  ) {
+    return 'Severe';
+  }
+
+  if (
+    effectiveWind >= Math.max(28, settings.maxCrosswindMph - 8) ||
+    effectiveSnow >= 0.16 ||
+    effectiveRain >= 0.25 ||
+    sample.visibilityMi <= 3.2
+  ) {
+    return 'High';
+  }
+
+  if (
+    effectiveWind >= 20 ||
+    effectiveSnow >= 0.04 ||
+    effectiveRain >= 0.08 ||
+    sample.visibilityMi <= 6.0
+  ) {
+    return 'Moderate';
+  }
+
+  return 'Low';
+}
+
+function resolveCityCoordinates(cityName: string): [number, number] {
+  const normalized = cityName.trim().toLowerCase();
+
+  const exact = Object.entries(FREIGHT_HUBS).find(
+    ([name]) => name.toLowerCase() === normalized
+  );
+
+  if (exact) return exact[1];
+
+  const partial = Object.entries(FREIGHT_HUBS).find(([name]) =>
+    name.toLowerCase().includes(normalized)
+  );
+
+  if (partial) return partial[1];
+
+  let hash = 0;
+
+  for (let i = 0; i < normalized.length; i++) {
+    hash = (hash * 31 + normalized.charCodeAt(i)) % 100000;
+  }
+
+  const lng = -118 + (hash % 42);
+  const lat = 31 + ((Math.floor(hash / 43) % 16) + 0.5);
+
+  return [Number(lng.toFixed(3)), Number(lat.toFixed(3))];
+}
+
+function haversineMiles(a: [number, number], b: [number, number]): number {
+  const toRad = (deg: number) => (deg * Math.PI) / 180;
+  const R = 3958.8;
+
+  const dLat = toRad(b[1] - a[1]);
+  const dLon = toRad(b[0] - a[0]);
+  const lat1 = toRad(a[1]);
+  const lat2 = toRad(b[1]);
+
+  const sinDLat = Math.sin(dLat / 2);
+  const sinDLon = Math.sin(dLon / 2);
+
+  const h =
+    sinDLat * sinDLat +
+    Math.cos(lat1) * Math.cos(lat2) * sinDLon * sinDLon;
+
+  return 2 * R * Math.asin(Math.sqrt(h));
+}
+
+function generateDynamicRoutes(
+  originName: string,
+  destName: string,
+  originCoords: [number, number],
+  destCoords: [number, number]
+): RouteAlternative[] {
+  const straightMiles = Math.max(
+    180,
+    Math.round(haversineMiles(originCoords, destCoords))
+  );
+
+  const dx = destCoords[0] - originCoords[0];
+  const dy = destCoords[1] - originCoords[1];
+  const len = Math.sqrt(dx * dx + dy * dy) || 1;
+
+  const nx = -dy / len;
+  const ny = dx / len;
+
+  const variants = [
+    {
+      id: 'dyn-southern',
+      name: 'Southern Valley Avoidance',
+      corridorCode: 'ALT-SOUTH',
+      summary: 'Lower-elevation detour designed to avoid northern crosswind ridges.',
+      arcOffset: -Math.min(3.1, len * 0.22),
+      distanceMult: 1.19,
+      speedMph: 63,
+      windBase: 14,
+      rainBase: 0.06,
+      snowBase: 0.01,
+      tempBase: 39,
+      peakHour: 16,
+    },
+    {
+      id: 'dyn-direct',
+      name: 'Direct Interstate Express',
+      corridorCode: 'PRIMARY-DIR',
+      summary: 'Shortest point-to-point highway corridor across central plains and passes.',
+      arcOffset: 0.25,
+      distanceMult: 1.12,
+      speedMph: 64,
+      windBase: 26,
+      rainBase: 0.04,
+      snowBase: 0.16,
+      tempBase: 28,
+      peakHour: 13,
+    },
+    {
+      id: 'dyn-northern',
+      name: 'Northern High-Ridge Corridor',
+      corridorCode: 'ALT-NORTH',
+      summary: 'Northern trunk highway with elevated exposure to cold fronts and gusts.',
+      arcOffset: Math.min(3.4, len * 0.25),
+      distanceMult: 1.24,
+      speedMph: 59,
+      windBase: 34,
+      rainBase: 0.02,
+      snowBase: 0.28,
+      tempBase: 21,
+      peakHour: 14,
+    },
+  ];
+
+  return variants.map((v, vIdx) => {
+    const distanceMiles = Math.round(straightMiles * v.distanceMult);
+    const travelTimeHours = Number((distanceMiles / v.speedMph).toFixed(1));
+    const pointsCount = 7;
+
+    const coordinates: [number, number][] = [];
+    const checkpoints: CheckpointData[] = [];
+
+    for (let i = 0; i < pointsCount; i++) {
+      const t = i / (pointsCount - 1);
+      const curve = Math.sin(t * Math.PI) * v.arcOffset;
+
+      const lng = Number(
+        (originCoords[0] + dx * t + nx * curve).toFixed(3)
+      );
+
+      const lat = Number(
+        (originCoords[1] + dy * t + ny * curve).toFixed(3)
+      );
+
+      coordinates.push([lng, lat]);
+
+      if (i > 0 && i < pointsCount - 1) {
+        const mileage = Math.round(distanceMiles * t);
+        const travelHoursFromStart = Number((travelTimeHours * t).toFixed(1));
+        const cpFactor = Math.sin(t * Math.PI);
+
+        const hourlyForecast = createSyntheticHourlySeries(
+          vIdx * 7 + i * 3,
+          v.windBase + Math.round(cpFactor * 8),
+          v.rainBase,
+          v.snowBase * (0.6 + cpFactor * 0.8),
+          v.tempBase - Math.round(cpFactor * 4),
+          v.peakHour + (i % 3)
+        );
+
+        checkpoints.push({
+          id: `${v.id}-cp-${i}`,
+          name: `Mile ${mileage} Weather Station`,
+          highway: v.corridorCode,
+          coordinates: [lng, lat],
+          mileage,
+          travelHoursFromStart,
+          baseWeather: hourlyForecast[0],
+          hourlyForecast,
+        });
+      }
+    }
+
+    const hourlyCorridorWeather = createSyntheticHourlySeries(
+      vIdx * 11,
+      v.windBase + 3,
+      v.rainBase,
+      v.snowBase,
+      v.tempBase,
+      v.peakHour
+    );
+
+    return {
+      id: v.id,
+      name: v.name,
+      corridorCode: v.corridorCode,
+      summary: `${v.summary} (${originName.split(',')[0]} to ${destName.split(',')[0]})`,
+      distanceMiles,
+      travelTimeHours,
+      coordinates,
+      checkpoints,
+      hourlyCorridorWeather,
+    };
+  });
+}
+
+function findPresetRoutes(
+  origin: string,
+  destination: string
+): RouteAlternative[] | null {
+  const norm = (s: string) => s.trim().toLowerCase();
+
+  const key = Object.keys(MOCK_CORRIDOR_PRESETS).find((k) => {
+    const [o, d] = k.split('|');
+    return norm(o) === norm(origin) && norm(d) === norm(destination);
+  });
+
+  return key ? MOCK_CORRIDOR_PRESETS[key] : null;
+}
+
+export function formatEta(
+  departureDate: string,
+  departureTime: string,
+  hoursOffset: number
+): string {
+  const base = new Date(`${departureDate}T${departureTime}:00`);
+
+  if (Number.isNaN(base.getTime())) {
+    return `+${hoursOffset.toFixed(1)}h`;
+  }
+
+  const eta = new Date(base.getTime() + hoursOffset * 3600 * 1000);
+
+  const day = eta.toLocaleDateString('en-US', { weekday: 'short' });
+
+  const time = eta.toLocaleTimeString('en-US', {
+    hour: 'numeric',
+    minute: '2-digit',
+  });
+
+  return `${day} ${time}`;
+}
+
+function buildAdvisoryNote(
+  risk: RiskLevel,
+  sample: WeatherCondition
+): string {
+  switch (risk) {
+    case 'No Travel':
+      return `Hold dispatch: ${sample.gustMph} mph gusts / ${sample.snowInHr} in/hr snow`;
+
+    case 'Severe':
+      return `Blow-over & traction risk (${sample.windMph} mph wind, ${sample.visibilityMi} mi vis)`;
+
+    case 'High':
+      return `Reduce speed to 45 mph (${sample.windMph} mph crosswind)`;
+
+    case 'Moderate':
+      return `Wet or light winter surface (${sample.tempF}Â°F)`;
+
+    default:
+      return 'Clear freight conditions';
+  }
+}
+
+function deriveSafetyStatus(
+  worstRisk: RiskLevel,
+  severeMiles: number
+): SafetyStatus {
+  if (worstRisk === 'No Travel') return 'Route Closed / Hold';
+
+  if (worstRisk === 'Severe' || severeMiles > 140) {
+    return 'Delay Recommended';
+  }
+
+  if (worstRisk === 'High') return 'High-Profile Advisory';
+  if (worstRisk === 'Moderate') return 'Proceed with Caution';
+
+  return 'Cleared for Dispatch';
+}
+
+export function evaluateRouteAtHour(
+  route: RouteAlternative,
+  query: RouteQuery,
+  forecastHour: number,
+  settings: RoutingSettings
+): Omit<EvaluatedRoute, 'isRecommended'> {
+  const clampedHour = Math.max(0, Math.min(48, Math.round(forecastHour)));
+
+  const corridorSample =
+    route.hourlyCorridorWeather[clampedHour] ??
+    route.hourlyCorridorWeather.find(
+      (sample): sample is WeatherCondition => sample !== null
+    );
+
+  if (!corridorSample) {
+    throw new Error('Mock corridor forecast is missing all weather samples.');
+  }
+
+  const evaluatedCheckpoints: EvaluatedCheckpoint[] = route.checkpoints.map(
+    (cp) => {
+      const effectiveHour = Math.min(
+        48,
+        Math.round(clampedHour + cp.travelHoursFromStart * 0.35)
+      );
+
+      const sample = cp.hourlyForecast[effectiveHour] ?? cp.baseWeather;
+
+      if (!sample) {
+        throw new Error(`Mock weather forecast is missing for ${cp.name}.`);
+      }
+
+      const risk = classifyWeatherRisk(
+        sample,
+        query.loadWeightLbs,
+        settings
+      );
+
+      return {
+        ...cp,
+        etaLabel: formatEta(
+          query.departureDate,
+          query.departureTime,
+          cp.travelHoursFromStart
+        ),
+        windMph: sample.windMph,
+        gustMph: sample.gustMph,
+        rainInHr: sample.rainInHr,
+        snowInHr: sample.snowInHr,
+        tempF: sample.tempF,
+        visibilityMi: sample.visibilityMi,
+        risk,
+        weatherAvailable: true,
+        advisoryNote: buildAdvisoryNote(risk, sample),
+      };
+    }
+  );
+
+  const segments: RouteSegmentRisk[] = [];
+  const coords = route.coordinates;
+
+  for (let i = 0; i < coords.length - 1; i++) {
+    const ratio = i / Math.max(1, coords.length - 2);
+
+    const cpIdx = Math.min(
+      evaluatedCheckpoints.length - 1,
+      Math.floor(ratio * evaluatedCheckpoints.length)
+    );
+
+    const segRisk = evaluatedCheckpoints[cpIdx]?.risk ?? null;
+
+    segments.push({
+      coordinates: [coords[i], coords[i + 1]],
+      risk: segRisk,
+    });
+  }
+
+  // Calculate mileage and risk scores using valid checkpoint assessments.
+  const totalCheckpoints = Math.max(1, evaluatedCheckpoints.length);
+  const milesPerSlot = route.distanceMiles / totalCheckpoints;
+
+  let severeRiskMiles = 0;
+  let highRiskMiles = 0;
+  let scoreSum = 0;
+  let worstScore = 1;
+  let validRiskCount = 0;
+
+  for (const cp of evaluatedCheckpoints) {
+    if (cp.risk === null) continue;
+
+    const score = RISK_META[cp.risk].score;
+
+    scoreSum += score;
+    validRiskCount++;
+
+    if (score > worstScore) {
+      worstScore = score;
+    }
+
+    if (cp.risk === 'Severe' || cp.risk === 'No Travel') {
+      severeRiskMiles += milesPerSlot;
+    } else if (cp.risk === 'High') {
+      highRiskMiles += milesPerSlot;
+    }
+  }
+
+  if (validRiskCount === 0) {
+    throw new Error('No valid checkpoint risk assessments are available.');
+  }
+
+  const avgScore = scoreSum / validRiskCount;
+
+  const averageRisk: RiskLevel =
+    avgScore >= 4.2
+      ? 'No Travel'
+      : avgScore >= 3.3
+        ? 'Severe'
+        : avgScore >= 2.4
+          ? 'High'
+          : avgScore >= 1.5
+            ? 'Moderate'
+            : 'Low';
+
+  const worstRisk: RiskLevel =
+    worstScore >= 5
+      ? 'No Travel'
+      : worstScore >= 4
+        ? 'Severe'
+        : worstScore >= 3
+          ? 'High'
+          : worstScore >= 2
+            ? 'Moderate'
+            : 'Low';
+
+  const roundedSevere = Math.round(severeRiskMiles);
+  const roundedHigh = Math.round(highRiskMiles);
+
+  const safetyStatus = deriveSafetyStatus(worstRisk, roundedSevere);
+
+  const riskAssessment: RiskAssessment = {
+    averageRisk,
+    worstRisk,
+    riskScore: Number(avgScore.toFixed(2)),
+    severeRiskMiles: roundedSevere,
+    highRiskMiles: roundedHigh,
+    safetyStatus,
+  };
+
+  return {
+    ...route,
+    severeRiskMiles: roundedSevere,
+    highRiskMiles: roundedHigh,
+    averageRisk,
+    riskScore: riskAssessment.riskScore,
+    safetyStatus,
+    riskAssessment,
+    segments,
+    evaluatedCheckpoints,
+    hourlyWeatherAtSelectedHour: corridorSample,
+  };
+}
+
+export function buildRoutePlan(
+  query: RouteQuery,
+  forecastHour: number = 0,
+  settings: RoutingSettings = DEFAULT_SETTINGS
+): RoutePlanResult {
+  const originCoords = resolveCityCoordinates(query.origin);
+  const destinationCoords = resolveCityCoordinates(query.destination);
+
+  const rawRoutes =
+    findPresetRoutes(query.origin, query.destination) ??
+    generateDynamicRoutes(
+      query.origin,
+      query.destination,
+      originCoords,
+      destinationCoords
+    );
+
+  const evaluated = rawRoutes.map((route) =>
+    evaluateRouteAtHour(route, query, forecastHour, settings)
+  );
+
+  let bestId = evaluated[0].id;
+  let bestCost = Infinity;
+
+  for (const route of evaluated) {
+    const safetyWeight = settings.prioritizeSafetyOverSpeed ? 140 : 65;
+
+    const passPenalty =
+      settings.avoidHighRiskPasses &&
+      (route.averageRisk === 'Severe' || route.averageRisk === 'No Travel')
+        ? 300
+        : 0;
+
+    const cost =
+      route.severeRiskMiles * 2.6 +
+      route.highRiskMiles * 1.25 +
+      route.riskScore * safetyWeight +
+      route.travelTimeHours * 8 +
+      passPenalty;
+
+    if (cost < bestCost) {
+      bestCost = cost;
+      bestId = route.id;
+    }
+  }
+
+  const routes: EvaluatedRoute[] = evaluated.map((route) => ({
+    ...route,
+    isRecommended: route.id === bestId,
+  }));
+
+  routes.sort(
+    (a, b) => Number(b.isRecommended) - Number(a.isRecommended)
+  );
+
+  const bestRoute = routes[0];
+
+  return {
+    query,
+    originCoords,
+    destinationCoords,
+    routes,
+    recommendedRouteId: bestId,
+    recommendationReason: bestRoute
+      ? `Lowest composite weather risk (${bestRoute.averageRisk}, ${bestRoute.severeRiskMiles} severe mi) with ${bestRoute.travelTimeHours.toFixed(1)}h transit.`
+      : undefined,
+    isMockDemonstration: true,
+  };
+}

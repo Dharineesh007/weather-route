@@ -1,0 +1,6 @@
+{
+  "name": "WeatherRoute",
+  "description": "Weather-Aware Truck Routing System — Smarter routes. Safer journeys.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
